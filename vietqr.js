@@ -11,22 +11,22 @@
     combo: {
       id: "combo",
       fullTitle: "SnapShield Combo Master Key (Web + Extension App)",
-      amount: 149000,
-      amountText: "149.000đ",
+      amount: 299000,
+      amountText: "299.000đ",
       memo: "SNAPSHIELD COMBO"
     },
     web: {
       id: "web",
       fullTitle: "SnapShield Web Batch Studio Pro Key",
-      amount: 99000,
-      amountText: "99.000đ",
+      amount: 199000,
+      amountText: "199.000đ",
       memo: "SNAPSHIELD WEB"
     },
     app: {
       id: "app",
       fullTitle: "SnapShield Browser Image Grabber Extension Key",
-      amount: 99000,
-      amountText: "99.000đ",
+      amount: 199000,
+      amountText: "199.000đ",
       memo: "SNAPSHIELD APP"
     }
   };
@@ -214,9 +214,9 @@
           <button type="button" class="vqr-close" id="vqrCloseBtn">✕</button>
         </div>
         <div class="vqr-tabs">
-          <button type="button" class="vqr-tab" data-pack="combo">Combo Web + App<br>149.000đ</button>
-          <button type="button" class="vqr-tab" data-pack="web">Key Web Studio<br>99.000đ</button>
-          <button type="button" class="vqr-tab" data-pack="app">Key Extension App<br>99.000đ</button>
+          <button type="button" class="vqr-tab" data-pack="combo">Combo Web + App<br>299.000đ</button>
+          <button type="button" class="vqr-tab" data-pack="web">Key Web Studio<br>199.000đ</button>
+          <button type="button" class="vqr-tab" data-pack="app">Key Extension App<br>199.000đ</button>
         </div>
         <div class="vqr-grid">
           <div class="vqr-qr-box">
