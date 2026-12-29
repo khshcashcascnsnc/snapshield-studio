@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapShield Batch Studio Pro — Bulk Product Photo Cutout, Watermark Shield & WebP Optimizer</title>
+  <meta name="description" content="Batch remove studio backgrounds, stamp anti-theft tiled watermarks, resize for Shopee/Etsy/TikTok Shop & compress to WebP by 90% in seconds. 100% private in-browser + Chrome/Edge Image Grabber." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="logo-shield">🛡️</span>
+        <span>SnapShield <em>Batch Pro</em></span>
+      </a>
+      <nav class="nav">
+        <a href="#studio" data-i18n="nav_studio">Xử Lý Hàng Loạt</a>
+        <a href="#extension" data-i18n="nav_ext">Extension Quét Ảnh</a>
+        <a href="#pricing" data-i18n="nav_price">Mua License Key</a>
+      </nav>
+      <div class="top-actions">
+        <button id="langBtn" class="btn btn-ghost btn-sm" type="button">EN / VI</button>
+        <button id="licenseTopBtn" class="license-pill" type="button">
+          <span id="licenseTopText">🔒 ĐANG KHÓA • Nhập Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-badge" data-i18n="hero_badge">✦ E-COMMERCE & CREATOR BATCH STUDIO • SHOPEE • ETSY • TIKTOK SHOP • AMAZON</div>
+    <h1 data-i18n="hero_h1">Tách Nền Sản Phẩm, Đóng Dấu Chống Cắp Ảnh & Nén WebP Hàng Trăm Ảnh Trong 5 Giây</h1>
+    <p data-i18n="hero_p">
+      Kéo thả cả thư mục ảnh sản phẩm: Tự động khử nền trắng/nền trơn, đặt lên phông nền Studio sang trọng, phủ lưới Watermark thương hiệu chống đối thủ ăn cắp ảnh, chuẩn hóa kích thước sàn TMĐT và nén nhẹ tới 90% (xóa sạch GPS/EXIF).
+    </p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-primary" data-i18n="hero_buy">🔑 Mua License Key Mở Khóa ($9–$15)</a>
+      <button type="button" class="btn-vqr" data-vietqr-pack="combo">🇻🇳 Mua tại VN — Quét QR Vietcombank (99k–149k)</button>
+    </div>
+  </section>
+
+  <main id="studio" class="container studio-wrap">
+    <div class="studio-grid">
+      <!-- Left Controls -->
+      <aside class="controls-card">
+        <!-- 1. Batch Upload -->
+        <div class="ctrl-sec">
+          <div class="sec-lbl">
+            <span data-i18n="sec_upload">1. Nguồn Ảnh Hàng Loạt</span>
+            <span id="batchCountBadge" class="pro-chip">4 ẢNH</span>
+          </div>
+          <label class="drop-box" id="dropZone">
+            <input type="file" id="batchFileInput" accept="image/*" multiple hidden />
+            <div class="drop-title" data-i18n="drop_title">📂 Chọn Nhiều Ảnh hoặc Kéo Thả Vào Đây</div>
+            <div class="drop-sub" data-i18n="drop_sub">Hỗ trợ 1 – 200+ ảnh cùng lúc (PNG, JPG, WebP) hoặc Ctrl+V</div>
+          </label>
+          <div class="row-2 mt-8">
+            <button id="loadSamplesBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="btn_samples">↺ Tải 4 Ảnh Sản Phẩm Mẫu</button>
+            <button id="clearBatchBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="btn_clear_all">✕ Xóa Danh Sách</button>
+          </div>
+        </div>
+
+        <!-- 2. Smart Background Cutout & Studio Backdrop -->
+        <div class="ctrl-sec">
+          <div class="sec-lbl">
+            <span data-i18n="sec_bg">2. Tách Nền & Phông Studio TMĐT</span>
+            <span class="pro-chip">AI CHROMA</span>
+          </div>
+          <label class="check-row">
+            <span data-i18n="lbl_cutout">Khử nền sáng / nền trơn tự động</span>
+            <input type="checkbox" id="cutoutToggle" checked />
+          </label>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n="lbl_tol">Độ nhạy tách viền (Tolerance)</span>
+              <span id="tolVal">38</span>
+            </div>
+            <input type="range" id="tolRange" min="8" max="95" value="38" />
+          </div>
+          <div class="bg-swatches" id="backdropGrid"></div>
+        </div>
+
+        <!-- 3. Marketplace Resize & Padding -->
+        <div class="ctrl-sec">
+          <div class="sec-lbl">
+            <span data-i18n="sec_size">3. Khung Chuẩn Sàn TMĐT</span>
+          </div>
+          <select id="presetSelect" class="inp">
+            <option value="1:1">1:1 Vuông (1600×1600 — Shopee / Etsy / Amazon)</option>
+            <option value="4:5">4:5 Dọc Vừa (1080×1350 — Facebook / Instagram Ads)</option>
+            <option value="9:16">9:16 Full Dọc (1080×1920 — TikTok Shop / Reels)</option>
+            <option value="16:9">16:9 Ngang (1920×1080 — Website / YouTube)</option>
+            <option value="orig">Giữ nguyên tỉ lệ ảnh gốc</option>
+          </select>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n="lbl_pad">Khoảng thở lề sản phẩm (Margin)</span>
+              <span id="marginVal">10%</span>
+            </div>
+            <input type="range" id="marginRange" min="0" max="28" value="10" />
+          </div>
+        </div>
+
+        <!-- 4. Anti-Theft Brand Watermark -->
+        <div class="ctrl-sec">
+          <div class="sec-lbl">
+            <span data-i18n="sec_wm">4. Giáp Đóng Dấu Chống Cắp Ảnh</span>
+            <span class="pro-chip">ANTI-THEFT</span>
+          </div>
+          <select id="wmModeSelect" class="inp">
+            <option value="tiled">Lưới Chéo Toàn Ảnh (Chống Cắt Xén 100%)</option>
+            <option value="banner">Thanh Thương Hiệu Chân Ảnh (Shop + Hotline)</option>
+            <option value="corner">Tem Bản Quyền Góc Phải</option>
+            <option value="center">Con Dấu Chính Giữa</option>
+            <option value="none">Không đóng dấu (Chỉ tách nền & nén ảnh)</option>
+          </select>
+          <input type="text" id="wmTextInput" class="inp mt-8" value="OFFICIAL SHOP • 0348.808.250" placeholder="Tên Shop / SĐT / Website..." />
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n="lbl_wm_op">Độ đậm dấu bản quyền</span>
+              <span id="wmOpacityVal">28%</span>
+            </div>
+            <input type="range" id="wmOpacityRange" min="8" max="90" value="28" />
+          </div>
+        </div>
+
+        <!-- 5. Compression, Format & SEO Prefix -->
+        <div class="ctrl-sec">
+          <div class="sec-lbl">
+            <span data-i18n="sec_out">5. Nén Siêu Nhẹ & Đặt Tên Chuẩn SEO</span>
+          </div>
+          <div class="row-2">
+            <div>
+              <select id="formatSelect" class="inp">
+                <option value="image/webp">WebP Siêu Nhẹ (-90%)</option>
+                <option value="image/jpeg">JPG Phổ Thông</option>
+                <option value="image/png">PNG Trong Suốt</option>
+              </select>
+            </div>
+            <div>
+              <input type="text" id="prefixInput" class="inp" value="san-pham-shop" placeholder="Tên file SEO..." />
+            </div>
+          </div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n="lbl_qual">Chất lượng nén tối ưu</span>
+              <span id="qualVal">84%</span>
+            </div>
+            <input type="range" id="qualRange" min="40" max="98" value="84" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Live Batch Stage -->
+      <section class="stage-card">
+        <div class="stage-top">
+          <span id="savingsBadge" class="stats-pill">⚡ Đang tính dung lượng tối ưu...</span>
+          <span id="stageLockBadge" class="lock-indicator">🔒 Bản Xem Trước Đang Khóa • Cần License Key Để Xuất File</span>
+        </div>
+
+        <!-- Filmstrip -->
+        <div id="filmstrip" class="filmstrip"></div>
+
+        <!-- Main Canvas -->
+        <div class="canvas-stage">
+          <canvas id="previewCanvas" width="1000" height="1000"></canvas>
+        </div>
+
+        <!-- Export Actions (100% Paid Key Required) -->
+        <div class="export-bar">
+          <div style="font-size:0.82rem;color:#94a3b8;">
+            ✓ Tự động xóa 100% siêu dữ liệu GPS / Camera EXIF
+          </div>
+          <div class="export-btns">
+            <button id="exportSingleBtn" class="btn btn-secondary" type="button">
+              🔒 Xuất Ảnh Đang Xem (Cần Key)
+            </button>
+            <button id="exportZipBtn" class="btn btn-primary" type="button">
+              🔑 Xuất Trọn Bộ <span id="zipCountTxt">4</span> Ảnh Ra .ZIP (Yêu Cầu Key)
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Browser Extension Section -->
+  <section id="extension" class="container">
+    <div class="ext-banner">
+      <div>
+        <span class="pro-chip">CHROME & MICROSOFT EDGE EXTENSION APP</span>
+        <h2 data-i18n="ext_h2">SnapShield Grabber Extension — Quét toàn bộ ảnh trên trang Web & Đóng dấu 1-Click</h2>
+        <p data-i18n="ext_p">
+          Cài trực tiếp lên Chrome & Microsoft Edge: Tự động gom toàn bộ ảnh sản phẩm chất lượng cao trên tab đang mở, lọc bỏ icon rác, đổi đuôi WebP sang JPG/PNG hoặc đóng dấu thương hiệu hàng loạt ngay trong trình duyệt!
+        </p>
+      </div>
+      <div class="ext-ctas">
+        <a id="extBuyLink" href="https://tantrum46.gumroad.com/l/snapshield-app-pro/launch30" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+          🛒 Mua Extension App + Key ($9)
+        </a>
+        <a id="extComboLink" href="https://tantrum46.gumroad.com/l/snapshield-bundle-pro/launch30" target="_blank" rel="noopener" class="btn btn-secondary btn-block">
+          ✦ Mua Combo Cả Web + Extension ($15)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="container pricing-sec">
+    <div class="sec-head">
+      <h2 data-i18n="pr_h2">Mua Mã Kích Hoạt Bản Quyền (License Key)</h2>
+      <p data-i18n="pr_p">Thanh toán 1 lần dùng vĩnh viễn • Xử lý không giới hạn số lượng ảnh • Bảo mật tối đa 2 máy / Key (Nhập mã LAUNCH30 giảm ngay 30%).</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="p-card">
+        <span class="p-tag">WEB BATCH STUDIO KEY</span>
+        <h3>SnapShield Web Pro</h3>
+        <div class="p-val">$9 <small>/ trọn đời</small></div>
+        <ul>
+          <li>✓ Xóa lưới khóa bản quyền & Xuất không giới hạn ảnh</li>
+          <li>✓ Tải trọn bộ hàng trăm ảnh ra 1 file <code>.ZIP</code> siêu tốc</li>
+          <li>✓ Khử nền AI Chroma & 8 Phông nền Studio TMĐT</li>
+          <li>✓ Đóng dấu lưới chéo chống đối thủ ăn cắp ảnh</li>
+          <li>✓ Nén WebP giảm 90% dung lượng (Tối đa 2 thiết bị)</li>
+        </ul>
+        <a id="buyWebBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-block">Mua Key cho Web ($9)</a>
+        <button type="button" class="btn-vqr-outline" data-vietqr-pack="web">🇻🇳 Quét QR Vietcombank (99.000đ)</button>
+      </div>
+
+      <div class="p-card featured">
+        <div class="ribbon">BEST VALUE • COMBO</div>
+        <span class="p-tag">1 KEY MỞ KHÓA CẢ WEB + EXTENSION</span>
+        <h3>All-Access Master Key</h3>
+        <div class="p-val">$15 <small>/ trọn đời</small></div>
+        <ul>
+          <li>✦ <strong>1 Mã Key dùng chung cho cả Web Studio & Extension App</strong></li>
+          <li>✦ Quét & tải hàng loạt ảnh sản phẩm trên mọi trang web</li>
+          <li>✦ Xuất trọn bộ <code>.ZIP</code> chuẩn khung Shopee, TikTok, Etsy</li>
+          <li>✦ Đóng dấu chống cắp ảnh + Đặt tên file chuẩn SEO tự động</li>
+          <li>✦ Miễn phí cập nhật trọn đời (Tối đa 2 máy)</li>
+        </ul>
+        <a id="buyBundleBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block">Mua Combo Web + App ($15)</a>
+        <button type="button" class="btn-vqr-outline" data-vietqr-pack="combo">🇻🇳 Quét QR Vietcombank (149.000đ)</button>
+      </div>
+
+      <div class="p-card">
+        <span class="p-tag">BROWSER EXTENSION KEY</span>
+        <h3>SnapShield Extension Pro</h3>
+        <div class="p-val">$9 <small>/ trọn đời</small></div>
+        <ul>
+          <li>✓ Mở khóa Pro trên Chrome & Microsoft Edge Extension</li>
+          <li>✓ Gom toàn bộ ảnh độ phân giải cao trên tab đang mở</li>
+          <li>✓ Đổi đuôi WebP / PNG / JPG & đóng dấu nhanh 1-Click</li>
+          <li>✓ Lọc ảnh theo kích thước tối thiểu thông minh</li>
+          <li>✓ Kích hoạt tối đa trên 2 trình duyệt máy tính</li>
+        </ul>
+        <a id="buyAppBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-block">Mua Key cho Extension ($9)</a>
+        <button type="button" class="btn-vqr-outline" data-vietqr-pack="app">🇻🇳 Quét QR Vietcombank (99.000đ)</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <span>© 2026 SnapShield Batch Studio Pro — Tan Thien Studio. 100% Local Browser Processing (<a href="privacy.html">Privacy Policy</a>).</span>
+    <span id="footerDevId"></span>
+  </footer>
+
+  <!-- License Key Activation Modal -->
+  <div id="keyModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🔑 Kích Hoạt SnapShield Batch PRO</h3>
+        <button id="closeKeyModal" class="close-btn" type="button">✕</button>
+      </div>
+
+      <div id="activeKeyBanner" class="active-box hidden">
+        <div>
+          <strong>✓ ĐÃ KÍCH HOẠT PRO</strong><br>
+          <span id="activeKeyMeta" style="color:#a7f3d0;font-size:0.78rem;"></span>
+        </div>
+        <button id="removeKeyBtn" class="btn btn-ghost btn-sm" type="button">Gỡ mã</button>
+      </div>
+
+      <p style="font-size:0.86rem;color:#94a3b8;line-height:1.5;">
+        Dán mã <strong>License Key</strong> từ email Gumroad (hoặc mã theo máy từ Zalo sau khi quét VietQR). Mỗi Key Gumroad bảo mật tối đa <strong>2 thiết bị</strong>.
+      </p>
+      <input id="keyInput" class="inp key-inp" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" />
+      <div id="keyMsg" class="key-msg hidden"></div>
+      <button id="verifyKeyBtn" class="btn btn-primary btn-block" type="button">Xác Thực & Mở Khóa Xuất Hàng Loạt</button>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+        <a id="modalGumroadLink" href="#pricing" class="btn btn-secondary btn-block btn-sm">🛒 Mua Key Tự Động Trên Gumroad ($9–$15)</a>
+        <button type="button" class="btn-vqr-outline" data-vietqr-pack="combo">🇻🇳 Mua Nhanh Tại VN — Quét QR Vietcombank (99k–149k)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="zip-builder.js"></script>
+  <script src="license.js"></script>
+  <script src="app.js"></script>
+  <script src="vietqr.js"></script>
+</body>
+</html>
