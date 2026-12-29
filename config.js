@@ -5,21 +5,21 @@ window.SNAPSHIELD_CONFIG = {
   version: "1.0.0",
   maxDevicesPerKey: 2,
   webLicense: {
-    gumroadProductId: "",
-    gumroadPermalink: "snapshield-web-pro",
-    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-web-pro/launch30",
+    gumroadProductId: "1IbbBBA2GG-xXshb5Qat6w==",
+    gumroadPermalink: "snapshield-pro",
+    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-pro/launch30",
     priceLabel: "$9"
   },
   appLicense: {
-    gumroadProductId: "",
-    gumroadPermalink: "snapshield-app-pro",
-    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-app-pro/launch30",
+    gumroadProductId: "1IbbBBA2GG-xXshb5Qat6w==",
+    gumroadPermalink: "snapshield-pro",
+    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-pro/launch30",
     priceLabel: "$9"
   },
   bundleLicense: {
-    gumroadProductId: "",
-    gumroadPermalink: "snapshield-bundle-pro",
-    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-bundle-pro/launch30",
+    gumroadProductId: "1IbbBBA2GG-xXshb5Qat6w==",
+    gumroadPermalink: "snapshield-pro",
+    checkoutUrl: "https://tantrum46.gumroad.com/l/snapshield-pro/launch30",
     priceLabel: "$15"
   }
 };
